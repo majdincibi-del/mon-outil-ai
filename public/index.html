@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>مولد الصور بالذكاء الاصطناعي</title>
+</head>
+<body>
+  <h1>🧠🎨 توليد صورة بالذكاء الاصطناعي</h1>
+  <input type="text" id="promptInput" placeholder="اكتب وصف الصورة هنا" />
+  <button onclick="generateImage()">ولد الصورة</button>
+  <br><br>
+  <img id="resultImage" style="max-width: 400px; margin-top: 20px;" />
+
+  <script>
+    async function generateImage() {
+      const prompt = document.getElementById('promptInput').value;
+      const response = await fetch('/generate-image', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt }),
+      });
+
+      const data = await response.json();
+      document.getElementById('resultImage').src = data.image_url;
+    }
+  </script>
+</body>
+</html>
